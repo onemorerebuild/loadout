@@ -7,7 +7,7 @@ inputs:
     url: github:cachix/devenv/16e9fae1ebbb34c5a8d5a80722a89ad012d45ce5?dir=src/modules
 
 imports:
-  - ../attic
   - ../gitignore
   - ../gitleaks
+  - ../niks3
   - ../stub
