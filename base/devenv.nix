@@ -1,8 +1,11 @@
-{ pkgs, ... }:
 {
-  cachix.enable = false;
+  imports = [
+    ./gitignore.nix
+    ./guard.nix
+    ./runner.nix
+  ];
 
-  packages = [ pkgs.git ];
+  cachix.enable = false;
 
   tasks = {
     "guard:done".before = [ "check:done" ];
