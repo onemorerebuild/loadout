@@ -1,8 +1,8 @@
 {
   # GitHub runs as this user, so the profile turns itself on there.
-  profiles.user.runner.extends = [ "ci" ];
+  profiles.user.runner.extends = [ "runner" ];
 
-  profiles.ci.module =
+  profiles.runner.module =
     { config, pkgs, ... }:
     {
       packages = [
