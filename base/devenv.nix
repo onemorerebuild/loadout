@@ -1,8 +1,8 @@
 {
   imports = [
-    ./ci.nix
     ./gitignore.nix
     ./guard.nix
+    ./runner.nix
   ];
 
   cachix.enable = false;
