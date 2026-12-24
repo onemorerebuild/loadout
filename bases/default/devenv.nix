@@ -43,7 +43,9 @@ in
       "git:exclude" = lib.mkIf (!own) {
         cwd = config.devenv.root;
         exec = ''
-          file=$(${lib.getExe pkgs.git} rev-parse --path-format=absolute --git-path info/exclude)
+          git() { ${lib.getExe pkgs.git} "$@"; }
+          git rev-parse --git-dir >/dev/null 2>&1 || exit 0
+          file=$(git rev-parse --path-format=absolute --git-path info/exclude)
           mkdir -p "$(dirname "$file")"
           touch "$file"
           while read -r line; do
