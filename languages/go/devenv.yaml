@@ -1,0 +1,4 @@
+imports:
+  - ../../linters/go/gofmt.nix
+  - ../../linters/go/golangci-lint.nix
+  - ../../linters/go/gotest.nix

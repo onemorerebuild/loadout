@@ -1,0 +1,3 @@
+imports:
+  - ../../linters/shell/shellcheck.nix
+  - ../../linters/shell/shfmt.nix

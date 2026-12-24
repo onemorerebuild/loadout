@@ -1,0 +1,3 @@
+imports:
+  - ../../bases/default
+  - ../../languages/nix

@@ -1,0 +1,3 @@
+imports:
+  - ../../linters/rust/clippy.nix
+  - ../../linters/rust/rustfmt.nix

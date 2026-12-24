@@ -1,0 +1,4 @@
+imports:
+  - ../../linters/kubernetes/kube-linter.nix
+  - ../../linters/kubernetes/kubeconform.nix
+  - ../../linters/kubernetes/kustomize.nix

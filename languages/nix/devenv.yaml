@@ -1,0 +1,11 @@
+inputs:
+  nib:
+    url: github:manic-systems/nib/1899270084f3ea30e4773275ab238003e7ff6c18
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
+
+imports:
+  - ../../linters/nix/deadnix.nix
+  - ../../linters/nix/nixfmt.nix
+  - ../../linters/nix/statix.nix
