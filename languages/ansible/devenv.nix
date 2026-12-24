@@ -1,0 +1,3 @@
+{
+  languages.ansible.enable = true;
+}

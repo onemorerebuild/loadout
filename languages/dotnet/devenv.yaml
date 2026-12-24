@@ -1,0 +1,2 @@
+imports:
+  - ./linters/dotnet-format.nix
