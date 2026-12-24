@@ -1,0 +1,6 @@
+inputs:
+  git-hooks:
+    url: github:cachix/git-hooks.nix/98ad280009bf252197b1ea9f47830b1792c48659
+    inputs:
+      nixpkgs:
+        follows: nixpkgs

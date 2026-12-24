@@ -1,0 +1,7 @@
+nixpkgs:
+  permitted_unfree_packages:
+    - packer
+
+imports:
+  - ./linters/packer-format.nix
+  - ./linters/packer-validate.nix

@@ -1,0 +1,4 @@
+imports:
+  - ./linters/pyright.nix
+  - ./linters/ruff.nix
+  - ./linters/ruff-format.nix

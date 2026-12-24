@@ -1,0 +1,3 @@
+{
+  languages.opentofu.enable = true;
+}

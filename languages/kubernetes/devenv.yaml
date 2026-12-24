@@ -1,0 +1,4 @@
+imports:
+  - ./linters/kube-linter.nix
+  - ./linters/kubeconform.nix
+  - ./linters/kustomize.nix

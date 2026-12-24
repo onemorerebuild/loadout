@@ -1,0 +1,4 @@
+imports:
+  - ./linters/terraform-format.nix
+  - ./linters/terraform-validate.nix
+  - ./linters/tflint.nix
