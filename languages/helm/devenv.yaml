@@ -1,2 +1,2 @@
 imports:
-  - ../../linters/helm/chart-testing.nix
+  - ./linters/chart-testing.nix

@@ -6,6 +6,6 @@ inputs:
         follows: nixpkgs
 
 imports:
-  - ../../linters/nix/deadnix.nix
-  - ../../linters/nix/nixfmt.nix
-  - ../../linters/nix/statix.nix
+  - ./linters/deadnix.nix
+  - ./linters/nixfmt.nix
+  - ./linters/statix.nix

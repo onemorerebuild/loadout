@@ -1,2 +1,2 @@
 imports:
-  - ../../linters/dotnet/dotnet-format.nix
+  - ./linters/dotnet-format.nix

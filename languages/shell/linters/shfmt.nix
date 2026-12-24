@@ -5,7 +5,7 @@
   ...
 }:
 let
-  own = import ../own.nix { inherit config lib; } [ ".editorconfig" ];
+  own = import ../../../linters/own.nix { inherit config lib; } [ ".editorconfig" ];
 in
 {
   git-hooks.hooks.shfmt = {

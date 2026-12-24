@@ -1,4 +1,4 @@
 imports:
-  - ../../linters/rego/opa-format.nix
-  - ../../linters/rego/opa-test.nix
-  - ../../linters/rego/regal.nix
+  - ./linters/opa-format.nix
+  - ./linters/opa-test.nix
+  - ./linters/regal.nix

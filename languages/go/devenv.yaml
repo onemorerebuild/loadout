@@ -1,4 +1,4 @@
 imports:
-  - ../../linters/go/gofmt.nix
-  - ../../linters/go/golangci-lint.nix
-  - ../../linters/go/gotest.nix
+  - ./linters/gofmt.nix
+  - ./linters/golangci-lint.nix
+  - ./linters/gotest.nix

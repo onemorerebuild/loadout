@@ -1,4 +1,4 @@
 imports:
-  - ../../linters/python/pyright.nix
-  - ../../linters/python/ruff.nix
-  - ../../linters/python/ruff-format.nix
+  - ./linters/pyright.nix
+  - ./linters/ruff.nix
+  - ./linters/ruff-format.nix

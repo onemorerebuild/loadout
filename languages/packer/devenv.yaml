@@ -3,5 +3,5 @@ nixpkgs:
     - packer
 
 imports:
-  - ../../linters/packer/packer-format.nix
-  - ../../linters/packer/packer-validate.nix
+  - ./linters/packer-format.nix
+  - ./linters/packer-validate.nix

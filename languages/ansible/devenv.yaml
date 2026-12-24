@@ -1,2 +1,2 @@
 imports:
-  - ../../linters/ansible/ansible-lint.nix
+  - ./linters/ansible-lint.nix
