@@ -13,6 +13,6 @@ in
     enable = true;
     stages = [ "pre-commit" ];
     # MD013 is the length of a line.
-    settings.configuration = lib.mkIf (own == null) { MD013 = lib.mkDefault false; };
+    settings.configuration = lib.mkIf (own == null) (lib.mkDefault { MD013 = false; });
   };
 }
