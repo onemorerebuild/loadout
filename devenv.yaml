@@ -1,7 +1,4 @@
 require_version: ">=2.4.1"
 
 imports:
-  - ./profiles/nix
-  - ./languages/shell
-  - ./linters/data/yamllint.nix
-  - ./linters/github/actionlint.nix
+  - ./profiles/loadout

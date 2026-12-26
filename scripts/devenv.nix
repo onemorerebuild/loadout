@@ -1,5 +1,5 @@
-# The directory of a script says what it is, and with that when it runs. A repository adds its own in .scripts,
-# and replaces one of these with the same path. Every script can be typed as a command too.
+# The directory of a script says what it is, and with that when it runs. The profile of a repository adds its own.
+# Every script can be typed as a command too.
 #
 #   check/        quick checks         at a commit, and in devenv test
 #   test/         short tests          at a push, and in devenv test
@@ -14,10 +14,7 @@
   ...
 }:
 let
-  roots = [
-    ./.
-    (/. + config.devenv.root + "/.scripts")
-  ];
+  roots = [ ./. ] ++ lib.optional (config.loadout.scripts != null) config.loadout.scripts;
 
   entries = dir: lib.optionalAttrs (builtins.pathExists dir) (builtins.readDir dir);
 
@@ -61,43 +58,51 @@ let
   gitStages = lib.unique (lib.concatMap (root: lib.attrNames (entries (root + "/git"))) roots);
 in
 {
-  packages = [
-    pkgs.fzf
-    pkgs.jq
-  ]
-  ++ lib.concatMap (dir: lib.attrValues (scripts dir)) [
-    "start"
-    "tools"
-    "github"
-  ];
+  options.loadout.scripts = lib.mkOption {
+    type = lib.types.nullOr lib.types.path;
+    default = null;
+    description = "The scripts of a profile.";
+  };
 
-  # What kit shows: the scripts of both places together.
-  env.KIT_SCRIPTS = pkgs.runCommand "kit-scripts" { } (
-    lib.concatMapStrings (root: ''
-      mkdir -p $out
-      cp -r --no-preserve=mode ${
-        builtins.path {
-          path = root;
-          name = "scripts";
-        }
-      }/. $out/
-    '') (lib.filter builtins.pathExists roots)
-  );
-
-  git-hooks.hooks = lib.mkMerge (
-    [
-      (hooks "pre-commit" "check")
-      (hooks "pre-push" "test")
+  config = {
+    packages = [
+      pkgs.fzf
+      pkgs.jq
     ]
-    ++ map (stage: hooks stage "git/${stage}") gitStages
-  );
+    ++ lib.concatMap (dir: lib.attrValues (scripts dir)) [
+      "start"
+      "tools"
+      "github"
+    ];
 
-  tasks = lib.mapAttrs' (
-    name: package:
-    lib.nameValuePair "github:${name}" {
-      exec = lib.getExe package;
-      status = ''[ -z "''${GITHUB_ACTIONS:-}" ]'';
-      before = [ "devenv:enterTest" ];
-    }
-  ) (scripts "github");
+    # What kit shows: the scripts of both places together.
+    env.KIT_SCRIPTS = pkgs.runCommand "kit-scripts" { } (
+      lib.concatMapStrings (root: ''
+        mkdir -p $out
+        cp -r --no-preserve=mode ${
+          builtins.path {
+            path = root;
+            name = "scripts";
+          }
+        }/. $out/
+      '') (lib.filter builtins.pathExists roots)
+    );
+
+    git-hooks.hooks = lib.mkMerge (
+      [
+        (hooks "pre-commit" "check")
+        (hooks "pre-push" "test")
+      ]
+      ++ map (stage: hooks stage "git/${stage}") gitStages
+    );
+
+    tasks = lib.mapAttrs' (
+      name: package:
+      lib.nameValuePair "github:${name}" {
+        exec = lib.getExe package;
+        status = ''[ -z "''${GITHUB_ACTIONS:-}" ]'';
+        before = [ "devenv:enterTest" ];
+      }
+    ) (scripts "github");
+  };
 }
