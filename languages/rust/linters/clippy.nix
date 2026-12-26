@@ -15,14 +15,24 @@ let
         "unsafe_code"
       ];
       size = [ "clippy::cognitive_complexity" ];
-      names = [ "clippy::min_ident_chars" ];
+      names = [
+        "clippy::min_ident_chars"
+        "clippy::shadow_unrelated"
+      ];
+      files = [ "clippy::mod_module_files" ];
+      owners = [
+        "clippy::mem_forget"
+        "clippy::redundant_clone"
+      ];
       crashes = [
+        "clippy::exit"
         "clippy::expect_used"
         "clippy::indexing_slicing"
         "clippy::panic"
         "clippy::string_slice"
         "clippy::todo"
         "clippy::unimplemented"
+        "clippy::unreachable"
         "clippy::unwrap_used"
       ];
       lostErrors = [
@@ -30,6 +40,8 @@ let
         "clippy::map_err_ignore"
         "clippy::unused_result_ok"
       ];
+      lostCases = [ "clippy::wildcard_enum_match_arm" ];
+      randomOrder = [ "clippy::iter_over_hash_type" ];
       emptyTests = [ "clippy::assertions_on_result_states" ];
       exceptions = [
         "clippy::allow_attributes"

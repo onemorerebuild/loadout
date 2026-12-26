@@ -8,3 +8,4 @@ imports:
   - ./linters/rustfmt.nix
   - ./linters/settings.nix
   - ./linters/shear.nix
+  - ./linters/switched-off.nix

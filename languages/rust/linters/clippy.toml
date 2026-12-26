@@ -1,14 +1,42 @@
 too-many-lines-threshold = 40
-cognitive-complexity-threshold = 10
+cognitive-complexity-threshold = 5
 excessive-nesting-threshold = 4
 too-many-arguments-threshold = 4
 max-fn-params-bools = 1
 
 min-ident-chars-threshold = 2
-allowed-idents-below-min-chars = ["as", "at", "by", "do", "id", "if", "in", "io", "ip", "is", "no", "of", "ok", "on", "or", "to", "up"]
+allowed-idents-below-min-chars = [
+  "as", "at", "by", "do", "id", "if", "in", "io", "ip", "is", "no", "of", "ok", "on", "or", "to", "up",
+  "At", "By", "Id", "In", "Io", "Ip", "Is", "No", "Of", "Ok", "On", "Or", "To", "Up",
+]
 disallowed-names = ["data", "foo", "info", "obj", "res", "stuff", "temp", "thing", "tmp", "val"]
 
 allow-expect-in-tests = true
 allow-indexing-slicing-in-tests = true
 allow-panic-in-tests = true
 allow-unwrap-in-tests = true
+
+disallowed-types = [
+  { path = "std::cell::Cell", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::cell::RefCell", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::rc::Rc", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::Arc", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::Mutex", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::RwLock", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::atomic::AtomicBool", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::atomic::AtomicI32", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::atomic::AtomicI64", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::atomic::AtomicU32", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::atomic::AtomicU64", reason = "a value has one owner, and the others borrow it" },
+  { path = "std::sync::atomic::AtomicUsize", reason = "a value has one owner, and the others borrow it" },
+]
+
+disallowed-methods = [
+  { path = "std::boxed::Box::leak", reason = "nobody owns this any more, so it is never cleaned up" },
+  { path = "std::clone::Clone::clone", reason = "a copy is a second owner, so borrow it" },
+  { path = "std::result::Result::ok", reason = "this loses the error, so pass it on or say what went wrong" },
+  { path = "std::result::Result::unwrap_or", reason = "this loses the error, so pass it on or say what went wrong" },
+  { path = "std::result::Result::unwrap_or_default", reason = "this loses the error, so pass it on or say what went wrong" },
+  { path = "std::thread::sleep", reason = "wait for what you need, and not for a time" },
+  { path = "tokio::time::sleep", reason = "wait for what you need, and not for a time", allow-invalid = true },
+]
