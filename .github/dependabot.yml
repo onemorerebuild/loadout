@@ -4,3 +4,93 @@ updates:
     directory: /
     schedule:
       interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/clippy/bad-extra-rule
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/clippy/bad-mod-file
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/clippy/bad-relaxed-in-cargo
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/clippy/works
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/deny/bad-no-license
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/deny/good
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/mutants/bad-broken-manifest
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/mutants/bad-empty-test
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/mutants/good
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/bad-failing-test
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/bad-ignored-test
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/bad-no-test
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/bad-second-directory/one
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/bad-second-directory/two
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/good-in-a-directory/tool
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/nextest/good
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/shear/bad-unused-dependency
+    schedule:
+      interval: daily
+
+  - package-ecosystem: cargo
+    directory: /tests/languages/rust/linters/shear/good
+    schedule:
+      interval: daily
