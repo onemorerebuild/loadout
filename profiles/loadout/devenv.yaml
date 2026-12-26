@@ -1,0 +1,6 @@
+imports:
+  - ../../bases/default
+  - ../../languages/nix
+  - ../../languages/shell
+  - ../../linters/data/yamllint.nix
+  - ../../linters/github/actionlint.nix

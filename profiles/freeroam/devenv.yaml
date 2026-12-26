@@ -1,0 +1,12 @@
+imports:
+  - ../../bases/default
+  - ../../languages/nix
+  - ../../languages/nix/tack.nix
+  - ../../languages/shell
+  - ../../languages/javascript
+  - ../../linters/data/check-json.nix
+  - ../../linters/data/taplo.nix
+  - ../../linters/data/yamllint.nix
+  - ../../linters/github/actionlint.nix
+  - ../../linters/markdown/lychee.nix
+  - ../../linters/markdown/markdownlint.nix
