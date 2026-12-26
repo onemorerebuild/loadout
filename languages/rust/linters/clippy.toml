@@ -1,0 +1,14 @@
+too-many-lines-threshold = 40
+cognitive-complexity-threshold = 10
+excessive-nesting-threshold = 4
+too-many-arguments-threshold = 4
+max-fn-params-bools = 1
+
+min-ident-chars-threshold = 2
+allowed-idents-below-min-chars = ["as", "at", "by", "do", "id", "if", "in", "io", "ip", "is", "no", "of", "ok", "on", "or", "to", "up"]
+disallowed-names = ["data", "foo", "info", "obj", "res", "stuff", "temp", "thing", "tmp", "val"]
+
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
+allow-unwrap-in-tests = true

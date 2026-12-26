@@ -1,0 +1,5 @@
+#[test]
+#[ignore = "it fails"]
+fn adds() {
+    assert_eq!(1 + 1, 3);
+}

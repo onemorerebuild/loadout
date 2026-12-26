@@ -1,3 +1,10 @@
 imports:
   - ./linters/clippy.nix
+  - ./linters/deny.nix
+  - ./linters/exceptions.nix
+  - ./linters/file-length.nix
+  - ./linters/mutants.nix
+  - ./linters/nextest.nix
   - ./linters/rustfmt.nix
+  - ./linters/settings.nix
+  - ./linters/shear.nix
