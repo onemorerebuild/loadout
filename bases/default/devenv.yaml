@@ -17,5 +17,6 @@ imports:
   - ../../linters/general/trim-trailing-whitespace.nix
   - ../../linters/general/typos.nix
   - ../../scripts
+  - ./editor.nix
   - ./guard.nix
   - ./runner.nix
