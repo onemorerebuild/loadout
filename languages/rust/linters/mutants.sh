@@ -25,6 +25,8 @@ if [ -z "$names" ]; then
   exit
 fi
 
+# Each job builds in its own copy. In a directory that they share, one can test what another one broke.
+export CARGO_TARGET_DIR=target
 output=$(mktemp -d)
 trap 'rm -rf "$output"' EXIT
 mapfile -t selection <<<"$names"

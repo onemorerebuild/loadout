@@ -1,5 +1,9 @@
 {
   languages.rust.enable = true;
 
-  gitignore = [ "target" ];
+  gitignore = [
+    "*.pending-snap"
+    "*.snap.new"
+    "target"
+  ];
 }

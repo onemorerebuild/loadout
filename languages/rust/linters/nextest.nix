@@ -13,6 +13,10 @@ in
     name = "nextest";
     packages = [ pkgs.cargo-nextest ];
     files = "(\\.rs|Cargo\\.(toml|lock))$";
-    text = "cargo nextest run --locked --workspace --all-features --run-ignored all --no-fail-fast";
+    text = ''
+      # Otherwise insta writes down what it got, next to the test.
+      export INSTA_UPDATE=no
+      cargo nextest run --locked --workspace --all-features --run-ignored all --no-fail-fast
+    '';
   };
 }
