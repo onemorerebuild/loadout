@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: one
+spec:
+  containers:
+    - name: one
+      image: one:latest
+      securityContext:
+        privileged: true

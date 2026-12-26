@@ -1,0 +1,1 @@
+output   word string='hello'

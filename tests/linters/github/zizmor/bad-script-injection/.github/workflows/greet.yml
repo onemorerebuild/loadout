@@ -1,0 +1,15 @@
+name: Greet
+
+on:
+  issues:
+
+permissions: {}
+
+concurrency: greet
+
+jobs:
+  greet:
+    name: Greet
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.issue.title }}"

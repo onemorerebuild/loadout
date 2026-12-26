@@ -1,0 +1,12 @@
+name: CI
+
+on: push
+
+permissions: {}
+
+jobs:
+  test:
+    name: Test
+    run-on: ubuntu-latest
+    steps:
+      - run: echo hello

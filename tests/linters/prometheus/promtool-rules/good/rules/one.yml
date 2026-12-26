@@ -1,0 +1,5 @@
+groups:
+  - name: one
+    rules:
+      - alert: Down
+        expr: up == 0

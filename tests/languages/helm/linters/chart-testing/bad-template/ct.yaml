@@ -1,0 +1,2 @@
+# Looks up every maintainer on GitHub.
+validate-maintainers: false
